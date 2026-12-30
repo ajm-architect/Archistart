@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ArchiStart: designing from our land</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8fb;--ink:#17213f;--brick:#a3432b;--sun:#f0b429;--card:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#121830;--ink:#eef1fa;--brick:#f08a6c;--card:#1d2547;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Bricolage Grotesque',system-ui,sans-serif}
+main,header{max-width:36rem;margin:auto;padding:1.2rem}
+h1{font-size:2.6rem;line-height:1.05;margin:.5rem 0}
+h2{color:var(--brick);margin-top:2rem}
+nav{position:sticky;top:0;display:flex;background:var(--sun)}
+nav a{flex:1;text-align:center;padding:.8rem;color:#17213f;font-weight:800;text-decoration:none}
+details{background:var(--card);border-left:6px solid var(--brick);padding:.7rem 1rem;margin:.5rem 0}
+summary{font-weight:800;cursor:pointer}
+svg{width:100%;fill:none;stroke:currentColor;stroke-width:3}
+textarea{box-sizing:border-box;width:100%;min-height:7rem;font:inherit;padding:.7rem;background:var(--card);color:var(--ink);border:2px solid var(--ink)}
+button{font:inherit;font-weight:800;background:var(--sun);color:#17213f;border:0;padding:.8rem 1.2rem;margin-top:.5rem}
+.row{margin:.7rem 0}.row>summary{font-size:1.25rem;padding:.5rem 0}.btn{display:inline-block;background:var(--sun);color:#17213f;font-weight:800;padding:.8rem 1.2rem;text-decoration:none}a{color:var(--brick)}
+input,select{box-sizing:border-box;width:100%;font:inherit;padding:.7rem;margin:.3rem 0}[hidden]{display:none}
+</style>
+</head>
+<body>
+<header><h1>Designing from our land</h1><p>ArchiStart helps architecture students learn how ideas become buildings.</p></header>
+<main id="join">
+<h2>Register or sign in</h2>
+<p>The admin can see your name, email, college and level.</p>
+<input id="name" placeholder="Full name (new users)"><input id="college" placeholder="College (new users)">
+<select id="level" aria-label="Level"><option value="year1">Year 1</option><option value="continuing">Continuing student</option><option value="graduate">Graduate or architect</option></select>
+<input id="email" type="email" placeholder="Email"><input id="pass" type="password" placeholder="Password, 8 or more characters">
+<button onclick="join(true)">Register</button> <button onclick="join(false)">Sign in</button>
+<p id="msg" role="status"></p>
+</main>
+<main id="app" hidden>
+<details class="row"><summary>Welcome and motivation</summary>
+<p>Architecture is designing places where people live, learn and work. You will study design studio, construction, materials, climate, history and drawing.</p>
+<p>A hard critique does not mean you have failed. It shows you what to try next. Keep your sketches, ask questions and improve one thing at a time.</p>
+</details>
+<details class="row"><summary>Library</summary><p>Start here: <a href="https://www.doabooks.org">open access books</a> and <a href="https://unhabitat.org">UN-Habitat publications</a>.</p><p>Coming next: a reading list by year, seniors’ notes and your private “My shelf”. Share only work you are allowed to share.</p></details>
+<details class="row"><summary>Building stories</summary>
+<details><summary>Gando Primary School</summary>
+<p>Burkina Faso, designed by Diébédo Francis Kéré. Tap each step.</p>
+<details><summary>1. The problem</summary>His home village needed cool classrooms, with little money and no reliable electricity.</details>
+<details><summary>2. The idea</summary>Make stronger bricks from local clay mixed with a little cement.</details>
+<details><summary>3. The obstacle</summary>Some villagers doubted that clay could survive the rains.</details>
+<details><summary>4. The solution</summary>A wide, raised metal roof protects the walls and lets hot air escape.</details>
+<details><summary>5. Organization and circulation</summary>Three classrooms stand in a row, with shaded outdoor spaces between them. Pupils enter from outside.</details>
+<details><summary>6. The result</summary>The community helped build it. It was completed in 2001 and won an Aga Khan Award for Architecture in 2004.</details>
+<svg viewBox="0 0 320 170" role="img" aria-label="Air passes between the ceiling and the raised roof">
+<path d="M10 45Q160 5 310 45" stroke-width="6"/>
+<path d="M60 85h200v75H60zM60 85l20-44M260 85l-20-44M140 160v-45h40v45"/>
+<path d="M25 68h270m-12-8 12 8-12 8" stroke="#d98e04" stroke-dasharray="8 6"/>
+</svg>
+<p><small>Our simplified diagram, not the architect’s drawing: air flows under the raised roof and carries heat away.</small></p>
+<h3>Photos of the real building</h3>
+<!-- Put gando-1.jpg and gando-2.jpg beside this file. Replace each credit line. -->
+<figure style="margin:0 0 1rem"><img src="gando-1.jpg" alt="Gando Primary School from outside" style="width:100%" onerror="this.outerHTML='<p>Outside photo coming soon.</p>'"><figcaption>Photo: add photographer and licence</figcaption></figure>
+<figure style="margin:0"><img src="gando-2.jpg" alt="Gando Primary School classroom" style="width:100%" onerror="this.outerHTML='<p>Classroom photo coming soon.</p>'"><figcaption>Photo: add photographer and licence</figcaption></figure>
+<p><b>Think about it:</b> what local material near you could you improve?</p>
+</details>
+<div id="stories"></div>
+</details>
+<details class="row"><summary>Practise on a real brief</summary><p><b>Beginner:</b> a study room for one student.</p><p><b>Intermediate:</b> a small café with a courtyard.</p><p><b>Advanced:</b> a village clinic.</p><p>For each, study the site and climate, sketch three ideas, plan zones and movement, then ask for feedback.</p></details>
+<details class="row"><summary>Ongoing projects</summary><div id="ongoing"><p>No ongoing projects yet.</p></div></details>
+<details class="row"><summary>Ask a senior and chat</summary><p id="room"></p><div id="chat" style="max-height:18rem;overflow:auto"></div><textarea id="q" aria-label="Message" placeholder="Write your message"></textarea><button onclick="send()">Send message</button></details>
+<details class="row"><summary>Weekly sketch challenge</summary><p>This week: sketch a window near you. Note how it handles sun, rain and air. Discuss it in the chat, under “Sketch challenge”.</p></details>
+<details class="row"><summary>Our community and design identity</summary><p>For students, graduates and architects everywhere. We start from our land and welcome ideas from the whole world. Share ideas in the chat, under “Community”.</p></details>
+</main>
+<style>select,input{box-sizing:border-box;width:100%;font:inherit;padding:.6rem;margin:.3rem 0}input,select{box-sizing:border-box;width:100%;font:inherit;padding:.7rem;margin:.3rem 0}[hidden]{display:none}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// Paste your two values from Supabase here (use the public "anon" key only)
+const URL_='https://mdqxxyphlqardlgcfndu.supabase.co', KEY='sb_publishable_Um8dPYySavsMeB7HviQHWA_Tfr9HZyN';
+const $=id=>document.getElementById(id), say=t=>$('msg').textContent=t;
+let db, me;
+if(URL_&&KEY){db=supabase.createClient(URL_,KEY);start()}
+else{say('Preview mode: registration and chat work after setup.');$('app').hidden=false}
+async function join(isNew){
+ if(!db)return say('Finish the Supabase setup first.');
+ const email=$('email').value.trim(),password=$('pass').value;
+ if(isNew&&!$('name').value.trim())return say('Write your name.');
+ const r=isNew?await db.auth.signUp({email,password,options:{data:{name:$('name').value.trim(),college:$('college').value.trim(),level:$('level').value}}})
+  :await db.auth.signInWithPassword({email,password});
+ if(r.error)return say(r.error.message);
+ if(!r.data.session)return say('Check your email to confirm, then sign in.');
+ start();
+}
+function add(box,tag,text){const e=document.createElement(tag);e.textContent=text;box.append(e);return e}
+function show(m){add($('chat'),'p',m.name+': '+m.body);$('chat').scrollTop=$('chat').scrollHeight}
+async function start(){
+ const {data:{session}}=await db.auth.getSession();if(!session)return;
+ me=(await db.from('profiles').select().single()).data;if(!me)return say('Profile not found. Contact the admin.');
+ $('join').hidden=true;$('app').hidden=false;
+ $('room').textContent=me.level==='graduate'?'Graduates and architects room':'Students room (Year 1 and continuing)';
+ const old=await db.from('messages').select().order('id',{ascending:false}).limit(50);
+ $('chat').textContent='';(old.data||[]).reverse().forEach(show);
+ db.channel('chat').on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},p=>show(p.new)).subscribe();
+ const pr=(await db.from('projects').select().order('id')).data||[];
+ for(const p of pr){
+  const box=$(p.status==='ongoing'?'ongoing':'stories');
+  if(!box.dataset.used){box.textContent='';box.dataset.used=1}
+  const item=add(box,'details','');add(item,'summary',p.title);add(item,'p',p.details||'').style.whiteSpace='pre-line';
+  for(const u of [p.sketch_url,p.photo_url])if(u){const i=add(item,'img','');i.src=u;i.alt=p.title;i.style.width='100%'}
+  if(p.credit)add(item,'small','Credit: '+p.credit);
+ }
+}
+async function send(){
+ const body=$('q').value.trim();if(!db||!body)return;
+ const {error}=await db.from('messages').insert({room:me.level==='graduate'?'graduate':'students',body});
+ if(error)alert(error.message);else $('q').value='';
+}
+</script>
+</body>
+</html>
